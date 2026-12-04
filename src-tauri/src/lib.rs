@@ -1,3 +1,5 @@
+pub mod export;
+
 use serde::Serialize;
 use tauri_plugin_http::reqwest;
 
@@ -59,7 +61,7 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_drag::init())
-        .invoke_handler(tauri::generate_handler![splice_graphql])
+        .invoke_handler(tauri::generate_handler![splice_graphql, export::mp3_to_wav])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

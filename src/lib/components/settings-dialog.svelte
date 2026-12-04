@@ -127,7 +127,7 @@
             <div class="flex flex-col gap-2">
                 <Label for="mp3DelayToggle">MP3 Delay Correction</Label>
                 <p class="text-muted-foreground text-sm">
-                    Cut 12ms from the start of MP3 files to correct for encoder delay.
+                    Remove the silence that MP3 encoding adds to the start of every sample.
                 </p>
                 <div class="flex items-center gap-2">
                     <Switch

@@ -29,10 +29,7 @@
     "@tauri-apps/plugin-http": "~2.10.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-window-state": "~2.5.1",
-    "@types/node-wav": "^0.0.4",
-    "buffer": "^6.0.3",
     "mode-watcher": "^1.1.0",
-    "node-wav": "^0.0.2",
     "pako": "^3.0.3",
     "svelte-inview": "^4.0.5"
   },

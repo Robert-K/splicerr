@@ -3,10 +3,7 @@ import { join, sep } from "@tauri-apps/api/path"
 import { exists, create, mkdir } from "@tauri-apps/plugin-fs"
 import { getDescrambledSampleURL } from "./store.svelte"
 import { config, isSamplesDirValid } from "#lib/shared/config.svelte.ts"
-import { encode } from "node-wav"
-import { Buffer } from "buffer"
-
-globalThis.Buffer = Buffer // node-wav needs Buffer which is not defined when using Vite
+import { invoke } from "@tauri-apps/api/core"
 
 const sanitizePath = (path: string) => path.replace(/[^a-zA-Z0-9#_\-\.\/]/g, "_")
 
@@ -58,31 +55,18 @@ export async function saveSample(sampleAsset: SampleAsset) {
 
     const buffer = await blob.arrayBuffer()
 
-    const audioContext = new AudioContext()
-    const samples = await audioContext
-        .decodeAudioData(buffer)
-        .finally(() => audioContext.close())
-    const channels: Float32Array[] = []
-
-    for (let i = 0; i < samples.numberOfChannels; i++) {
-        const channel = samples.getChannelData(i)
-        
-        // Calculate 12ms in samples based on the actual sample rate
-        const trimSamples = config.cut_mp3_delay ? Math.floor(samples.sampleRate * 0.012) : 0
-        
-        const start = trimSamples
-        const end = (sampleAsset.duration / 1000) * samples.sampleRate + start
-        
-        // Make sure we don't try to slice beyond the available data
-        const safeEnd = Math.min(end, channel.length)
-        
-        channels.push(channel.subarray(start, safeEnd))
+    const headers: Record<string, string> = {
+        "duration-ms": String(sampleAsset.duration),
+        "cut-delay": config.cut_mp3_delay ? "1" : "0",
     }
-
-    const wavData = encode(channels as any, {
-        bitDepth: 16,
-        sampleRate: samples.sampleRate,
-    })
+    if (sampleAsset.asset_category_slug == "loop" && sampleAsset.bpm) {
+        headers.bpm = String(sampleAsset.bpm)
+    }
+    const wavData = await invoke<ArrayBuffer>(
+        "mp3_to_wav",
+        new Uint8Array(buffer),
+        { headers }
+    )
 
     console.log("🏆 Sample converted! Saving at", absolutePath)
 
