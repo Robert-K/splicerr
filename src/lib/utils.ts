@@ -12,7 +12,7 @@ export const formatKey = (key: string, chord_type: ChordType | null = null) => {
 
 export const formatDuration = (millis: number) => {
     if (!millis) return "--"
-    if (millis < 995) return `${(millis / 1000).toFixed(2)} s`
+    if (millis < 9_995) return `${(millis / 1000).toFixed(2)} s`
     if (millis < 59_950) return `${(millis / 1000).toFixed(1)} s`
     const totalSeconds = Math.round(millis / 1000)
     const seconds = totalSeconds % 60

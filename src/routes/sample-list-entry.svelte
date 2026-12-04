@@ -129,7 +129,7 @@
         }}
         class="min-w-32 w-[150px] h-12 grow md:block hidden"
     />
-    <div class="text-muted-foreground shrink-0 w-14 grow">
+    <div class="text-muted-foreground shrink-0 w-14 grow tabular-nums">
         {formatDuration(sampleAsset.duration)}
     </div>
     <div class="text-muted-foreground shrink-0 w-14 grow">
