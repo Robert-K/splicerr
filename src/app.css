@@ -108,6 +108,10 @@
     textarea {
         @apply select-text;
     }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
     body {
         @apply bg-background text-foreground overflow-hidden h-screen;
     }
