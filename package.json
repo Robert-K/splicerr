@@ -30,8 +30,7 @@
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-window-state": "~2.5.1",
     "mode-watcher": "^1.1.0",
-    "pako": "^3.0.3",
-    "svelte-inview": "^4.0.5"
+    "pako": "^3.0.3"
   },
   "devDependencies": {
     "@lucide/svelte": "^1.87.0",

@@ -9,6 +9,7 @@
         settingsDialog,
     } from "#lib/shared/config.svelte.ts"
     import { onMount } from "svelte"
+    import * as Tooltip from "#lib/components/ui/tooltip/index.ts"
 
     let { children } = $props()
 
@@ -28,4 +29,6 @@
 </script>
 
 <ModeWatcher />
-{@render children?.()}
+<Tooltip.Provider>
+    {@render children?.()}
+</Tooltip.Provider>

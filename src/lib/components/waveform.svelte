@@ -3,7 +3,6 @@
     import { uid } from "#lib/shared/uid.ts"
     import { fetch } from "@tauri-apps/plugin-http"
     import { inflate } from "pako"
-    import { inview } from "svelte-inview"
     import { cn } from "#lib/utils.ts"
 
     const key = `progress-gradient-${uid()}`
@@ -28,8 +27,6 @@
 
     let isLoading = $state(false)
 
-    let isInView = $state(true)
-
     const loaded = $derived(loadedSrc == src)
 
     $effect(() => {
@@ -53,11 +50,11 @@
                                     toText: true,
                                 }
                             )
-                            waveform = JSON.parse(inflated)
+                            waveform = downsample(JSON.parse(inflated))
                         })
                     } else {
                         resp.json().then((json) => {
-                            waveform = json
+                            waveform = downsample(json)
                         })
                     }
                     loadedSrc = src
@@ -73,6 +70,21 @@
                 console.error("⚠️ Failed loading waveform", error)
                 loading.waveformsCount -= 1
             })
+    }
+
+    const POINTS = 256
+
+    function downsample(data: number[]) {
+        if (data.length <= POINTS) return data
+        const out = new Array(POINTS)
+        for (let i = 0; i < POINTS; i++) {
+            const start = Math.floor((i * data.length) / POINTS)
+            const end = Math.floor(((i + 1) * data.length) / POINTS)
+            let peak = 0
+            for (let j = start; j < end; j++) peak = Math.max(peak, data[j])
+            out[i] = peak
+        }
+        return out
     }
 
     function generateWaveformPath(data: number[]) {
@@ -104,9 +116,7 @@
 
 <button
     class={cn(className, "focus:outline-hidden cursor-grab")}
-    use:inview
     tabindex={-1}
-    oninview_change={(event) => (isInView = event.detail.inView)}
     onclick={(event) => {
         const rect = ref.getBoundingClientRect()
         progress = (event.clientX - rect.left) / rect.width
@@ -119,7 +129,6 @@
         <svg
             class={cn(
                 "size-full transition-transform duration-1000",
-                isInView && "",
                 !loaded && "scale-y-0"
             )}
             viewBox={`0 0 1000 200`}

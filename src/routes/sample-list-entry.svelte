@@ -43,7 +43,7 @@
 
 <button
     class={cn(
-        "flex gap-4 items-center justify-between p-1 rounded-lg focus:outline-hidden cursor-grab",
+        "flex gap-4 items-center justify-between p-1 rounded-lg focus:outline-hidden cursor-grab [content-visibility:auto] [contain-intrinsic-size:auto_3.5rem]",
         selected && "bg-muted",
         className
     )}
@@ -85,7 +85,6 @@
                 selected ? " after:to-muted" : "after:to-background"
             )}
         >
-            <Tooltip.Provider>
                 <Tooltip.Root>
                     <Tooltip.Trigger
                         class="overflow-clip text-nowrap cursor-grab"
@@ -96,7 +95,6 @@
                         {name}
                     </Tooltip.Content>
                 </Tooltip.Root>
-            </Tooltip.Provider>
             <div class="flex gap-0.5 text-xs overflow-clip text-nowrap">
                 {#each sampleAsset.tags as tag}
                     {@const active = dataStore.tags.includes(tag.uuid)}

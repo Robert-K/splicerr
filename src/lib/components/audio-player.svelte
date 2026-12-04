@@ -108,7 +108,6 @@
                     <div
                         class="text-left pr-4 relative after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:pointer-events-none after:to-background"
                     >
-                        <Tooltip.Provider>
                             <Tooltip.Root>
                                 <Tooltip.Trigger
                                     class="overflow-clip text-nowrap cursor-grab"
@@ -119,7 +118,6 @@
                                     {currentName}
                                 </Tooltip.Content>
                             </Tooltip.Root>
-                        </Tooltip.Provider>
                         <div
                             class="flex gap-0.5 text-xs overflow-clip text-nowrap pr-2"
                         >

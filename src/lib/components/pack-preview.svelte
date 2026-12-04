@@ -15,7 +15,11 @@
     } = $props()
 
     const name = $derived(pack?.name.split("/").slice(-1)[0])
-    const imgSrc = $derived(pack?.files[0].url)
+    const imgSrc = $derived(
+        (pack?.files.find((f) => f.asset_file_type_slug == "cover_image") ??
+            pack?.files[0])?.url
+    )
+    const thumbSrc = $derived(imgSrc?.replace("c_limit,w_450", "c_limit,w_128"))
 
     const packURL = $derived(
         `https://splice.com/sounds/packs/${pack?.permalink_base_url}/${pack?.permalink_slug}`
@@ -29,9 +33,11 @@
             onclick={() => pack && openUrl(packURL)}
         >
             <img
-                src={imgSrc}
+                src={thumbSrc}
                 alt={name}
                 class={`size-${size} rounded`}
+                loading="lazy"
+                decoding="async"
                 draggable="false"
             />
         </HoverCard.Trigger>

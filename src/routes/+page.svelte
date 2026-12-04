@@ -187,7 +187,7 @@
                     class={cn(
                         "min-w-0 relative",
                         !expandTags &&
-                            "pr-4 after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:to-background after:pointer-events-none"
+                            "pr-4 after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:to-background after:pointer-events-none after:z-10"
                     )}
                 >
                     <div
@@ -318,7 +318,7 @@
         </div>
     </div>
     <ScrollArea
-        class="px-4 grow before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-4 before:bg-linear-to-t before:from-transparent before:to-background before:pointer-events-none after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-4 after:bg-linear-to-b after:from-transparent after:to-background after:pointer-events-none"
+        class="px-4 grow before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-4 before:bg-linear-to-t before:from-transparent before:to-background before:pointer-events-none before:z-10 after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-4 after:bg-linear-to-b after:from-transparent after:to-background after:pointer-events-none after:z-10"
         bind:viewportRef
         onkeydown={(e) => {
             switch (e.key) {

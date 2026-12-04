@@ -22,7 +22,6 @@
     } = $props()
 </script>
 
-<Tooltip.Provider>
     <Tooltip.Root>
         <Tooltip.Trigger class="focus:outline-hidden" tabindex={-1}>
             <Button
@@ -46,4 +45,3 @@
             <p>{count} Samples</p>
         </Tooltip.Content>
     </Tooltip.Root>
-</Tooltip.Provider>
