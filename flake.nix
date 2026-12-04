@@ -1,5 +1,5 @@
 {
-  description = "Splicerr dev shell";
+  description = "Splicerr";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -31,6 +31,14 @@
         );
     in
     {
+      packages = forAllSystems (pkgs: {
+        default = pkgs.callPackage ./nix/package.nix { };
+      });
+
+      overlays.default = final: _: {
+        splicerr = final.callPackage ./nix/package.nix { };
+      };
+
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages =
