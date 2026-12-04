@@ -25,7 +25,7 @@ serde_json = "1"
 tauri-plugin-http = "2.10"
 tauri-plugin-drag = { git = "https://github.com/crabnebula-dev/drag-rs", rev = "c86aad16b0829e61fd26eab57b8dec03b8f6870c" }
 tauri-plugin-fs = "2.8"
-tauri-plugin-dialog = "2.9"
+tauri-plugin-dialog = { version = "2.9", default-features = false, features = ["xdg-portal"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-window-state = "2.5"

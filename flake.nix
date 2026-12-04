@@ -58,6 +58,18 @@
             export LD_LIBRARY_PATH=${
               pkgs.lib.makeLibraryPath [ pkgs.xz ]
             }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+            export XDG_DATA_DIRS=${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}''${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}
+            export GST_PLUGIN_SYSTEM_PATH_1_0=${
+              pkgs.lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" (
+                with pkgs.gst_all_1;
+                [
+                  gstreamer
+                  gst-plugins-base
+                  gst-plugins-good
+                  gst-plugins-bad
+                ]
+              )
+            }
           '';
         };
       });
