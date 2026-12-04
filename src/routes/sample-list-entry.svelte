@@ -11,7 +11,7 @@
     import * as Tooltip from "#lib/components/ui/tooltip/index.ts"
     import LoaderCircle from "@lucide/svelte/icons/loader-circle"
     import { dataStore, fetchAssets } from "#lib/shared/store.svelte.ts"
-    import { cn, formatKey } from "#lib/utils.ts"
+    import { cn, formatDuration, formatKey } from "#lib/utils.ts"
     import { loading } from "#lib/shared/loading.svelte.ts"
     import { assetIcons } from "#lib/shared/icons.svelte.ts"
     import {handleSampleDrag} from "#lib/shared/drag.svelte.ts"
@@ -39,11 +39,6 @@
     const pack = $derived(sampleAsset.parents.items[0])
     const name = $derived(sampleAsset.name.split("/").slice(-1))
 
-    const millisToMinutesAndSeconds = (millis: number) => {
-        var minutes = Math.floor(millis / 60000)
-        var seconds = Math.floor((millis % 60000) / 1000)
-        return minutes + ":" + (seconds < 10 ? "0" : "") + seconds
-    }
 </script>
 
 <button
@@ -135,7 +130,7 @@
         class="min-w-32 w-[150px] h-12 grow md:block hidden"
     />
     <div class="text-muted-foreground shrink-0 w-14 grow">
-        {millisToMinutesAndSeconds(sampleAsset.duration)}
+        {formatDuration(sampleAsset.duration)}
     </div>
     <div class="text-muted-foreground shrink-0 w-14 grow">
         {(sampleAsset.key &&
