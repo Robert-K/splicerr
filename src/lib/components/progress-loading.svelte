@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Separator from "$lib/components/ui/separator/separator.svelte"
-    import { cn } from "$lib/utils.js"
+    import Separator from "#lib/components/ui/separator/separator.svelte"
+    import { cn } from "#lib/utils.ts"
 
     let { class: className, loading }: { class?: string; loading: boolean } =
         $props()
@@ -11,7 +11,7 @@
         <Separator />
         <div
             class={cn(
-                "absolute top-0 animate-progress-loading w-full h-full bg-muted-foreground origin-left-right transition-[opacity] [transition-duration:1s]",
+                "absolute top-0 animate-progress-loading w-full h-full bg-muted-foreground origin-left-right transition-opacity [transition-duration:1s]",
                 !loading && "opacity-0"
             )}
         ></div>

@@ -1,8 +1,8 @@
-import type { SampleAsset } from "$lib/splice/types"
+import type { SampleAsset } from "#lib/splice/types.ts"
 import { join, sep } from "@tauri-apps/api/path"
 import { exists, create, mkdir } from "@tauri-apps/plugin-fs"
 import { getDescrambledSampleURL } from "./store.svelte"
-import { config, isSamplesDirValid } from "$lib/shared/config.svelte"
+import { config, isSamplesDirValid } from "#lib/shared/config.svelte.ts"
 import { encode } from "node-wav"
 import { Buffer } from "buffer"
 

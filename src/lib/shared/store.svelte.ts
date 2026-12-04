@@ -1,5 +1,5 @@
-import { querySplice, SamplesSearch } from "$lib/splice/api"
-import { descrambleSample } from "$lib/splice/descrambler"
+import { querySplice, SamplesSearch } from "#lib/splice/api.ts"
+import { descrambleSample } from "#lib/splice/descrambler.ts"
 import type {
     AssetCategorySlug,
     AssetSortType,
@@ -9,7 +9,7 @@ import type {
     SamplesSearchResponse,
     SortOrder,
     TagSummaryEntry,
-} from "$lib/splice/types"
+} from "#lib/splice/types.ts"
 import { globalAudio } from "./audio.svelte"
 import { loading } from "./loading.svelte"
 import { fetch } from "@tauri-apps/plugin-http"

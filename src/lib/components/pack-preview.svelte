@@ -1,6 +1,6 @@
 <script lang="ts">
-    import * as HoverCard from "$lib/components/ui/hover-card/index.js"
-    import type { PackAsset } from "$lib/splice/types"
+    import * as HoverCard from "#lib/components/ui/hover-card/index.ts"
+    import type { PackAsset } from "#lib/splice/types.ts"
     import { openUrl } from "@tauri-apps/plugin-opener"
     const {
         pack,
@@ -25,7 +25,7 @@
 {#if pack}
     <HoverCard.Root>
         <HoverCard.Trigger
-            class="flex-shrink-0"
+            class="shrink-0"
             onclick={() => pack && openUrl(packURL)}
         >
             <img
@@ -43,5 +43,5 @@
         </HoverCard.Content>
     </HoverCard.Root>
 {:else}
-    <div class={`size-${size} rounded flex-shrink-0 bg-muted`}></div>
+    <div class={`size-${size} rounded shrink-0 bg-muted`}></div>
 {/if}

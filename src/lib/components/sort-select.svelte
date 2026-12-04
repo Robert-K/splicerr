@@ -1,8 +1,8 @@
 <script lang="ts">
-    import * as Select from "$lib/components/ui/select/index"
-    import ChevronDown from "lucide-svelte/icons/chevron-down"
-    import { cn } from "$lib/utils"
-    import type { SortOrder } from "$lib/splice/types"
+    import * as Select from "#lib/components/ui/select/index.ts"
+    import ChevronDown from "@lucide/svelte/icons/chevron-down"
+    import { cn } from "#lib/utils.ts"
+    import type { SortOrder } from "#lib/splice/types.ts"
 
     let {
         sort = $bindable(),
@@ -80,7 +80,7 @@
                     size="18"
                     class={cn(
                         "transition-transform ease-in-out",
-                        order == "ASC" ? "rotate-[-180deg]" : ""
+                        order == "ASC" ? "-rotate-180" : ""
                     )}
                 />
             {/if}

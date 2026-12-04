@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { cn } from "$lib/utils"
-    import Button from "$lib/components/ui/button/button.svelte"
+    import { cn } from "#lib/utils.ts"
+    import Button from "#lib/components/ui/button/button.svelte"
     import type { MouseEventHandler } from "svelte/elements"
-    import * as Tooltip from "$lib/components/ui/tooltip"
+    import * as Tooltip from "#lib/components/ui/tooltip/index.ts"
 
     let {
         class: className,
@@ -24,7 +24,7 @@
 
 <Tooltip.Provider>
     <Tooltip.Root>
-        <Tooltip.Trigger class="focus:outline-none" tabindex={-1}>
+        <Tooltip.Trigger class="focus:outline-hidden" tabindex={-1}>
             <Button
                 class={cn(
                     "px-2 min-w-14 h-6 justify-center shrink-0",

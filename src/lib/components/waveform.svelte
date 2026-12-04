@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { loading } from "$lib/shared/loading.svelte"
-    import { uid } from "$lib/shared/uid"
+    import { loading } from "#lib/shared/loading.svelte.ts"
+    import { uid } from "#lib/shared/uid.ts"
     import { fetch } from "@tauri-apps/plugin-http"
-    import pako from "pako"
+    import { inflate } from "pako"
     import { inview } from "svelte-inview"
-    import { cn } from "$lib/utils"
+    import { cn } from "#lib/utils.ts"
 
     const key = `progress-gradient-${uid()}`
 
@@ -47,10 +47,10 @@
                 if (loadingSrc == src) {
                     if (resp.headers.get("content-encoding") == "gzip") {
                         resp.arrayBuffer().then((buff) => {
-                            const inflated = pako.inflate(
+                            const inflated = inflate(
                                 new Uint8Array(buff),
                                 {
-                                    to: "string",
+                                    toText: true,
                                 }
                             )
                             waveform = JSON.parse(inflated)
@@ -103,7 +103,7 @@
 </script>
 
 <button
-    class={cn(className, "focus:outline-none cursor-grab")}
+    class={cn(className, "focus:outline-hidden cursor-grab")}
     use:inview
     tabindex={-1}
     oninview_change={(event) => (isInView = event.detail.inView)}

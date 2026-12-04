@@ -3,8 +3,8 @@
 	import {
 		type Props as ButtonProps,
 		buttonVariants,
-	} from "$lib/components/ui/button/index.js";
-	import { cn } from "$lib/utils.js";
+	} from "#lib/components/ui/button/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	type Props = WithoutChild<PaginationPrimitive.PageProps> &
 		ButtonProps & {

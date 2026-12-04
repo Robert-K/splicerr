@@ -1,11 +1,11 @@
-import type { PackAsset, SampleAsset } from "$lib/splice/types"
-import { loading } from "$lib/shared/loading.svelte"
-import { config } from "$lib/shared/config.svelte"
+import type { PackAsset, SampleAsset } from "#lib/splice/types.ts"
+import { loading } from "#lib/shared/loading.svelte.ts"
+import { config } from "#lib/shared/config.svelte.ts"
 import {
     dataStore,
     freeDescrambledSample,
     getDescrambledSampleURL,
-} from "$lib/shared/store.svelte"
+} from "#lib/shared/store.svelte.ts"
 
 let prevVolume = 0.8
 

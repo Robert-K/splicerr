@@ -7,7 +7,7 @@
         isSamplesDirValid,
         loadConfig,
         settingsDialog,
-    } from "$lib/shared/config.svelte"
+    } from "#lib/shared/config.svelte.ts"
     import { onMount } from "svelte"
 
     let { children } = $props()

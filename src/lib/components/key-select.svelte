@@ -1,13 +1,13 @@
 <script lang="ts">
-    import Check from "lucide-svelte/icons/check"
-    import * as Command from "$lib/components/ui/command/index.js"
-    import * as Popover from "$lib/components/ui/popover/index.js"
-    import { Button } from "$lib/components/ui/button/index.js"
-    import { cn, formatKey } from "$lib/utils.js"
+    import Check from "@lucide/svelte/icons/check"
+    import * as Command from "#lib/components/ui/command/index.ts"
+    import * as Popover from "#lib/components/ui/popover/index.ts"
+    import { Button } from "#lib/components/ui/button/index.ts"
+    import { cn, formatKey } from "#lib/utils.ts"
     import { tick } from "svelte"
-    import { keys } from "$lib/shared/store.svelte"
-    import ChevronDown from "lucide-svelte/icons/chevron-down"
-    import type { ChordType, Key } from "$lib/splice/types"
+    import { keys } from "#lib/shared/store.svelte.ts"
+    import ChevronDown from "@lucide/svelte/icons/chevron-down"
+    import type { ChordType, Key } from "#lib/splice/types.ts"
 
     let {
         key = $bindable(),

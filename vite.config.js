@@ -1,18 +1,21 @@
 import { defineConfig } from "vite"
 import { sveltekit } from "@sveltejs/kit/vite"
+import tailwindcss from "@tailwindcss/vite"
+import adapter from "@sveltejs/adapter-static"
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte"
 
-// @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST
 
-// https://vitejs.dev/config/
-export default defineConfig(async () => ({
-    plugins: [sveltekit()],
-
-    // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
-    //
-    // 1. prevent vite from obscuring rust errors
+export default defineConfig({
+    plugins: [
+        tailwindcss(),
+        sveltekit({
+            preprocess: vitePreprocess(),
+            // Tauri has no Node.js server, so the app is prerendered
+            adapter: adapter(),
+        }),
+    ],
     clearScreen: false,
-    // 2. tauri expects a fixed port, fail if that port is not available
     server: {
         port: 1337,
         strictPort: true,
@@ -25,8 +28,7 @@ export default defineConfig(async () => ({
               }
             : undefined,
         watch: {
-            // 3. tell vite to ignore watching `src-tauri`
             ignored: ["**/src-tauri/**"],
         },
     },
-}))
+})

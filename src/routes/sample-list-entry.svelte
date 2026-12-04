@@ -1,20 +1,20 @@
 <script lang="ts">
-    import { globalAudio } from "$lib/shared/audio.svelte"
-    import PackPreview from "$lib/components/pack-preview.svelte"
-    import TagBadge from "$lib/components/tag-badge.svelte"
-    import Waveform from "$lib/components/waveform.svelte"
-    import type { SampleAsset } from "$lib/splice/types"
-    import CircleX from "lucide-svelte/icons/circle-x"
-    import Pause from "lucide-svelte/icons/pause"
-    import Play from "lucide-svelte/icons/play"
-    import Button from "$lib/components/ui/button/button.svelte"
-    import * as Tooltip from "$lib/components/ui/tooltip/index.js"
-    import LoaderCircle from "lucide-svelte/icons/loader-circle"
-    import { dataStore, fetchAssets } from "$lib/shared/store.svelte"
-    import { cn, formatKey } from "$lib/utils"
-    import { loading } from "$lib/shared/loading.svelte"
-    import { assetIcons } from "$lib/shared/icons.svelte"
-    import {handleSampleDrag} from "$lib/shared/drag.svelte"
+    import { globalAudio } from "#lib/shared/audio.svelte.ts"
+    import PackPreview from "#lib/components/pack-preview.svelte"
+    import TagBadge from "#lib/components/tag-badge.svelte"
+    import Waveform from "#lib/components/waveform.svelte"
+    import type { SampleAsset } from "#lib/splice/types.ts"
+    import CircleX from "@lucide/svelte/icons/circle-x"
+    import Pause from "@lucide/svelte/icons/pause"
+    import Play from "@lucide/svelte/icons/play"
+    import Button from "#lib/components/ui/button/button.svelte"
+    import * as Tooltip from "#lib/components/ui/tooltip/index.ts"
+    import LoaderCircle from "@lucide/svelte/icons/loader-circle"
+    import { dataStore, fetchAssets } from "#lib/shared/store.svelte.ts"
+    import { cn, formatKey } from "#lib/utils.ts"
+    import { loading } from "#lib/shared/loading.svelte.ts"
+    import { assetIcons } from "#lib/shared/icons.svelte.ts"
+    import {handleSampleDrag} from "#lib/shared/drag.svelte.ts"
 
     let {
         class: className,
@@ -48,7 +48,7 @@
 
 <button
     class={cn(
-        "flex gap-4 items-center justify-between p-1 rounded-lg focus:outline-none cursor-grab",
+        "flex gap-4 items-center justify-between p-1 rounded-lg focus:outline-hidden cursor-grab",
         selected && "bg-muted",
         className
     )}
@@ -62,7 +62,7 @@
     <Button
         variant="ghost"
         bind:ref={playButtonRef}
-        class="group flex-shrink-0 focus:outline-none"
+        class="group shrink-0 focus:outline-hidden"
         size="icon-lg"
         onclick={() =>
             playing
@@ -86,7 +86,7 @@
     <div class="min-w-32 w-96 flex-[3_1_auto] overflow-clip">
         <div
             class={cn(
-                "text-left relative after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-gradient-to-r after:from-transparent after:pointer-events-none",
+                "text-left relative after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:pointer-events-none",
                 selected ? " after:to-muted" : "after:to-background"
             )}
         >
@@ -132,17 +132,17 @@
             const startTime = progress * (sampleAsset.duration / 1000)
             globalAudio.playSampleAsset(sampleAsset, startTime)
         }}
-        class="min-w-32 w-[150px] h-12 flex-grow md:block hidden"
+        class="min-w-32 w-[150px] h-12 grow md:block hidden"
     />
-    <div class="text-muted-foreground flex-shrink-0 w-14 flex-grow">
+    <div class="text-muted-foreground shrink-0 w-14 grow">
         {millisToMinutesAndSeconds(sampleAsset.duration)}
     </div>
-    <div class="text-muted-foreground flex-shrink-0 w-14 flex-grow">
+    <div class="text-muted-foreground shrink-0 w-14 grow">
         {(sampleAsset.key &&
             formatKey(sampleAsset.key, sampleAsset.chord_type)) ??
             "--"}
     </div>
-    <div class="text-muted-foreground flex-shrink-0 w-14 flex-grow">
+    <div class="text-muted-foreground shrink-0 w-14 grow">
         {sampleAsset.bpm ?? "--"}
     </div>
 </button>

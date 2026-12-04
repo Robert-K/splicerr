@@ -1,26 +1,26 @@
 <script lang="ts">
     import SampleListEntry from "./sample-list-entry.svelte"
-    import SearchInput from "$lib/components/search-input.svelte"
-    import { ScrollArea } from "$lib/components/ui/scroll-area"
+    import SearchInput from "#lib/components/search-input.svelte"
+    import { ScrollArea } from "#lib/components/ui/scroll-area/index.ts"
     import { onMount, tick } from "svelte"
-    import SortSelect from "$lib/components/sort-select.svelte"
-    import Search from "lucide-svelte/icons/search"
-    import Smile from "lucide-svelte/icons/smile"
-    import Ghost from "lucide-svelte/icons/ghost"
-    import Shuffle from "lucide-svelte/icons/shuffle"
-    import Button from "$lib/components/ui/button/button.svelte"
-    import ProgressLoading from "$lib/components/progress-loading.svelte"
-    import Separator from "$lib/components/ui/separator/separator.svelte"
-    import SortHeader from "$lib/components/sort-header.svelte"
-    import ChevronDown from "lucide-svelte/icons/chevron-down"
-    import { cn } from "$lib/utils"
-    import AssetCategorySelect from "$lib/components/asset-category-select.svelte"
-    import BpmSelect from "$lib/components/bpm-select.svelte"
-    import AudioPlayer from "$lib/components/audio-player.svelte"
-    import TagBadge from "$lib/components/tag-badge.svelte"
-    import { globalAudio } from "$lib/shared/audio.svelte"
-    import type { AssetSortType } from "$lib/splice/types"
-    import { loading } from "$lib/shared/loading.svelte"
+    import SortSelect from "#lib/components/sort-select.svelte"
+    import Search from "@lucide/svelte/icons/search"
+    import Smile from "@lucide/svelte/icons/smile"
+    import Ghost from "@lucide/svelte/icons/ghost"
+    import Shuffle from "@lucide/svelte/icons/shuffle"
+    import Button from "#lib/components/ui/button/button.svelte"
+    import ProgressLoading from "#lib/components/progress-loading.svelte"
+    import Separator from "#lib/components/ui/separator/separator.svelte"
+    import SortHeader from "#lib/components/sort-header.svelte"
+    import ChevronDown from "@lucide/svelte/icons/chevron-down"
+    import { cn } from "#lib/utils.ts"
+    import AssetCategorySelect from "#lib/components/asset-category-select.svelte"
+    import BpmSelect from "#lib/components/bpm-select.svelte"
+    import AudioPlayer from "#lib/components/audio-player.svelte"
+    import TagBadge from "#lib/components/tag-badge.svelte"
+    import { globalAudio } from "#lib/shared/audio.svelte.ts"
+    import type { AssetSortType } from "#lib/splice/types.ts"
+    import { loading } from "#lib/shared/loading.svelte.ts"
     import {
         dataStore,
         storeCallbacks,
@@ -28,9 +28,9 @@
         fetchAssets,
         DEFAULT_SORT,
         randomSeed,
-    } from "$lib/shared/store.svelte"
-    import SettingsDialog from "$lib/components/settings-dialog.svelte"
-    import KeySelect from "$lib/components/key-select.svelte"
+    } from "#lib/shared/store.svelte.ts"
+    import SettingsDialog from "#lib/components/settings-dialog.svelte"
+    import KeySelect from "#lib/components/key-select.svelte"
 
     // TODO: Taxonomy comboboxes (maybe just pass all tags to each)
     // const instrumentTags = $derived(() =>
@@ -154,7 +154,7 @@
             <SearchInput
                 bind:value={queryStore.query}
                 onsubmit={fetchAssets}
-                class="flex-grow"
+                class="grow"
                 bind:inputRef={searchInputRef}
             />
             <KeySelect
@@ -186,12 +186,12 @@
                     class={cn(
                         "min-w-0 relative",
                         !expandTags &&
-                            "pr-4 after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-gradient-to-r after:from-transparent after:to-background after:pointer-events-none"
+                            "pr-4 after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:to-background after:pointer-events-none"
                     )}
                 >
                     <div
                         class={cn(
-                            "flex text-nowrap gap-1 overflow-clip flex-shrink",
+                            "flex text-nowrap gap-1 overflow-clip shrink",
                             expandTags && "flex-wrap"
                         )}
                     >
@@ -237,7 +237,7 @@
                         size="18"
                         class={cn(
                             "transition-transform ease-in-out",
-                            expandTags ? "rotate-[-180deg]" : ""
+                            expandTags ? "-rotate-180" : ""
                         )}
                     /></Button
                 >
@@ -245,7 +245,7 @@
         </div>
 
         <div class="flex justify-between items-end gap-2">
-            <div class="text-muted-foreground text-xs flex-grow">
+            <div class="text-muted-foreground text-xs grow">
                 {dataStore.total_records.toLocaleString()} results
             </div>
             <Button
@@ -271,11 +271,11 @@
             <div
                 class="flex gap-2 items-center justify-between overflow-clip px-2"
             >
-                <div class="w-12 flex-shrink-0 text-xs text-muted-foreground">
+                <div class="w-12 shrink-0 text-xs text-muted-foreground">
                     Pack
                 </div>
                 <div
-                    class="w-12 flex-shrink-0 text-xs text-muted-foreground"
+                    class="w-12 shrink-0 text-xs text-muted-foreground"
                 ></div>
                 <SortHeader
                     value="name"
@@ -285,14 +285,14 @@
                     onsort={updateSort}
                     class="min-w-32 w-96 flex-[3_1_auto]"
                 />
-                <div class="min-w-32 w-[150px] flex-grow md:block hidden"></div>
+                <div class="min-w-32 w-[150px] grow md:block hidden"></div>
                 <SortHeader
                     value="duration"
                     label="Time"
                     sort={queryStore.sort}
                     order={queryStore.order}
                     onsort={updateSort}
-                    class="flex-shrink-0 w-14 flex-grow"
+                    class="shrink-0 w-14 grow"
                 />
                 <SortHeader
                     value="key"
@@ -300,7 +300,7 @@
                     sort={queryStore.sort}
                     order={queryStore.order}
                     onsort={updateSort}
-                    class="flex-shrink-0 w-14 flex-grow"
+                    class="shrink-0 w-14 grow"
                 />
                 <SortHeader
                     value="bpm"
@@ -308,7 +308,7 @@
                     sort={queryStore.sort}
                     order={queryStore.order}
                     onsort={updateSort}
-                    class="flex-shrink-0 w-14 flex-grow"
+                    class="shrink-0 w-14 grow"
                 />
             </div>
             <ProgressLoading
@@ -317,7 +317,7 @@
         </div>
     </div>
     <ScrollArea
-        class="px-4 flex-grow before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-4 before:bg-gradient-to-t before:from-transparent before:to-background before:pointer-events-none after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-4 after:bg-gradient-to-b after:from-transparent after:to-background after:pointer-events-none"
+        class="px-4 grow before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-4 before:bg-linear-to-t before:from-transparent before:to-background before:pointer-events-none after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-4 after:bg-linear-to-b after:from-transparent after:to-background after:pointer-events-none"
         bind:viewportRef
         onkeydown={(e) => {
             switch (e.key) {

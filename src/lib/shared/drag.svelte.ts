@@ -3,7 +3,7 @@ import { join, appCacheDir } from "@tauri-apps/api/path"
 import { exists, create, mkdir, readFile } from "@tauri-apps/plugin-fs"
 import { saveSample, savePackImage, absolutePackImagePath } from "./files.svelte"
 import { loading } from "./loading.svelte"
-import type { SampleAsset, PackAsset } from "$lib/splice/types"
+import type { SampleAsset, PackAsset } from "#lib/splice/types.ts"
 
 async function createDragIcon(
     packImagePath: string,

@@ -1,23 +1,23 @@
 <script lang="ts">
-    import { cn } from "$lib/utils"
-    import Button from "$lib/components/ui/button/button.svelte"
-    import Play from "lucide-svelte/icons/play"
-    import Pause from "lucide-svelte/icons/pause"
-    import SkipForward from "lucide-svelte/icons/skip-forward"
-    import SkipBack from "lucide-svelte/icons/skip-back"
-    import { globalAudio } from "$lib/shared/audio.svelte"
+    import { cn } from "#lib/utils.ts"
+    import Button from "#lib/components/ui/button/button.svelte"
+    import Play from "@lucide/svelte/icons/play"
+    import Pause from "@lucide/svelte/icons/pause"
+    import SkipForward from "@lucide/svelte/icons/skip-forward"
+    import SkipBack from "@lucide/svelte/icons/skip-back"
+    import { globalAudio } from "#lib/shared/audio.svelte.ts"
     import type { MouseEventHandler } from "svelte/elements"
-    import LoaderCircle from "lucide-svelte/icons/loader-circle"
-    import { loading } from "$lib/shared/loading.svelte"
-    import PackPreview from "$lib/components/pack-preview.svelte"
-    import * as Tooltip from "$lib/components/ui/tooltip"
-    import { dataStore, fetchAssets } from "$lib/shared/store.svelte"
-    import TagBadge from "$lib/components/tag-badge.svelte"
-    import { assetIcons } from "$lib/shared/icons.svelte"
-    import CircleX from "lucide-svelte/icons/circle-x"
-    import VolumeX from "lucide-svelte/icons/volume-x"
-    import Volume1 from "lucide-svelte/icons/volume-1"
-    import Volume2 from "lucide-svelte/icons/volume-2"
+    import LoaderCircle from "@lucide/svelte/icons/loader-circle"
+    import { loading } from "#lib/shared/loading.svelte.ts"
+    import PackPreview from "#lib/components/pack-preview.svelte"
+    import * as Tooltip from "#lib/components/ui/tooltip/index.ts"
+    import { dataStore, fetchAssets } from "#lib/shared/store.svelte.ts"
+    import TagBadge from "#lib/components/tag-badge.svelte"
+    import { assetIcons } from "#lib/shared/icons.svelte.ts"
+    import CircleX from "@lucide/svelte/icons/circle-x"
+    import VolumeX from "@lucide/svelte/icons/volume-x"
+    import Volume1 from "@lucide/svelte/icons/volume-1"
+    import Volume2 from "@lucide/svelte/icons/volume-2"
 
     let {
         class: className,
@@ -106,7 +106,7 @@
                 </div>
                 <div class="min-w-32 overflow-clip">
                     <div
-                        class="text-left pr-4 relative after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-gradient-to-r after:from-transparent after:pointer-events-none after:to-background"
+                        class="text-left pr-4 relative after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-linear-to-r after:from-transparent after:pointer-events-none after:to-background"
                     >
                         <Tooltip.Provider>
                             <Tooltip.Root>
@@ -192,46 +192,24 @@
         outline: none;
     }
 
-    .slider-nothumb-track {
+    .slider-nothumb::-webkit-slider-runnable-track,
+    .slider-nothumb::-moz-range-track {
         height: 100%;
         background: linear-gradient(
             to right,
-            theme("colors.muted.foreground") 0%,
-            theme("colors.muted.foreground") calc(var(--progress, 0%)),
-            theme("colors.muted.DEFAULT") calc(var(--progress, 0%)),
-            theme("colors.muted.DEFAULT") 100%
+            var(--color-muted-foreground) 0%,
+            var(--color-muted-foreground) calc(var(--progress, 0%)),
+            var(--color-muted) calc(var(--progress, 0%)),
+            var(--color-muted) 100%
         );
     }
 
-    .slider-nothumb-thumb {
+    .slider-nothumb::-webkit-slider-thumb,
+    .slider-nothumb::-moz-range-thumb {
         -webkit-appearance: none;
         appearance: none;
         width: 1rem;
         height: 100%;
         opacity: 0;
-    }
-
-    .slider-nothumb::-webkit-slider-runnable-track {
-        @apply slider-nothumb-track;
-    }
-
-    .slider-nothumb::-webkit-slider-thumb {
-        @apply slider-nothumb-thumb;
-    }
-
-    .slider-nothumb:focus::-webkit-slider-thumb {
-        @apply slider-nothumb-thumb;
-    }
-
-    .slider-nothumb::-moz-range-track {
-        @apply slider-nothumb-track;
-    }
-
-    .slider-nothumb::-moz-range-thumb {
-        @apply slider-nothumb-thumb;
-    }
-
-    .slider-nothumb:focus::-moz-range-thumb {
-        @apply slider-nothumb-thumb;
     }
 </style>

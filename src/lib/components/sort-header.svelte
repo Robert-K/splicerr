@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { cn } from "$lib/utils.js"
-    import ChevronDown from "lucide-svelte/icons/chevron-down"
-    import ChevronsUpDown from "lucide-svelte/icons/chevrons-up-down"
+    import { cn } from "#lib/utils.ts"
+    import ChevronDown from "@lucide/svelte/icons/chevron-down"
+    import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down"
     import Button, {
         type ButtonProps,
-    } from "$lib/components/ui/button/button.svelte"
-    import type { AssetSortType, SortOrder } from "$lib/splice/types"
+    } from "#lib/components/ui/button/button.svelte"
+    import type { AssetSortType, SortOrder } from "#lib/splice/types.ts"
 
     let {
         class: className,
@@ -42,7 +42,7 @@
                 size="18"
                 class={cn(
                     "transition-transform ease-in-out",
-                    order == "ASC" ? "rotate-[-180deg]" : ""
+                    order == "ASC" ? "-rotate-180" : ""
                 )}
             />
         {:else}

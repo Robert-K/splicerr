@@ -1,3 +1,5 @@
+import type { chord_types, keys } from "#lib/shared/store.svelte.ts"
+
 export type SamplesSearchResponse = {
     data: {
         assetsSearch: {
@@ -118,4 +120,4 @@ export type AssetCategorySlug = "loop" | "oneshot"
 
 export type Key = (typeof keys)[number]
 
-export type ChordType = (typeof chordTypes)[number]
+export type ChordType = (typeof chord_types)[number]

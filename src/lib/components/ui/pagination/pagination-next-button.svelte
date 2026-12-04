@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import ChevronRight from "lucide-svelte/icons/chevron-right";
-	import { cn } from "$lib/utils.js";
-	import { buttonVariants } from "$lib/components/ui/button/index.js";
+	import ChevronRight from "@lucide/svelte/icons/chevron-right";
+	import { cn } from "#lib/utils.ts";
+	import { buttonVariants } from "#lib/components/ui/button/index.ts";
 
 	let {
 		ref = $bindable(null),

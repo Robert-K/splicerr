@@ -1,26 +1,26 @@
 <script lang="ts">
-    import * as Dialog from "$lib/components/ui/dialog"
-    import Settings from "lucide-svelte/icons/settings"
-    import { buttonVariants } from "$lib/components/ui/button/index.js"
-    import { cn } from "$lib/utils"
-    import ExternalLink from "$lib/components/external-link.svelte"
-    import Input from "$lib/components/ui/input/input.svelte"
-    import Button from "$lib/components/ui/button/button.svelte"
-    import FolderOpen from "lucide-svelte/icons/folder-open"
-    import TriangleAlert from "lucide-svelte/icons/triangle-alert"
-    import Undo2 from "lucide-svelte/icons/undo-2"
-    import Label from "$lib/components/ui/label/label.svelte"
+    import * as Dialog from "#lib/components/ui/dialog/index.ts"
+    import Settings from "@lucide/svelte/icons/settings"
+    import { buttonVariants } from "#lib/components/ui/button/index.ts"
+    import { cn } from "#lib/utils.ts"
+    import ExternalLink from "#lib/components/external-link.svelte"
+    import Input from "#lib/components/ui/input/input.svelte"
+    import Button from "#lib/components/ui/button/button.svelte"
+    import FolderOpen from "@lucide/svelte/icons/folder-open"
+    import TriangleAlert from "@lucide/svelte/icons/triangle-alert"
+    import Undo2 from "@lucide/svelte/icons/undo-2"
+    import Label from "#lib/components/ui/label/label.svelte"
     import {
         config,
         isSamplesDirValid,
         saveConfig,
         settingsDialog,
         updateTheme,
-    } from "$lib/shared/config.svelte"
-    import Slider from "$lib/components/ui/slider/slider.svelte"
+    } from "#lib/shared/config.svelte.ts"
+    import Slider from "#lib/components/ui/slider/slider.svelte"
     import { open as openDialog } from "@tauri-apps/plugin-dialog"
     import ThemeSelect from "./theme-select.svelte"
-    import Switch from "$lib/components/ui/switch/switch.svelte"
+    import Switch from "#lib/components/ui/switch/switch.svelte"
 
     let flashbangAudio = $state<HTMLAudioElement>(null!)
 </script>
@@ -29,7 +29,7 @@
     <Dialog.Trigger
         class={cn(
             buttonVariants({ variant: "outline", size: "icon" }),
-            "text-muted-foreground flex-shrink-0"
+            "text-muted-foreground shrink-0"
         )}><Settings /></Dialog.Trigger
     >
     <Dialog.Content>
@@ -54,7 +54,7 @@
                         oninput={saveConfig}
                     />
                     <Button
-                        class="flex-shrink-0 text-accent-foreground"
+                        class="shrink-0 text-accent-foreground"
                         size="icon"
                         variant="outline"
                         onclick={() => {
@@ -112,7 +112,7 @@
                         onValueCommit={saveConfig}
                     />
                     <Button
-                        class="flex-shrink-0 text-accent-foreground"
+                        class="shrink-0 text-accent-foreground"
                         size="icon"
                         variant="outline"
                         onclick={() => {

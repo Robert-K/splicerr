@@ -1,15 +1,15 @@
 <script lang="ts" module>
 	import { type VariantProps, tv } from "tailwind-variants";
 	export const badgeVariants = tv({
-		base: "focus:ring-ring inline-flex select-none items-center rounded-md border px-1 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2",
+		base: "focus:ring-ring inline-flex select-none items-center rounded-md border px-1 py-0.5 text-xs font-semibold transition-colors focus:outline-hidden focus:ring-2 focus:ring-offset-2",
 		variants: {
 			variant: {
 				default:
-					"bg-primary text-primary-foreground hover:bg-primary/80 border-transparent shadow",
+					"bg-primary text-primary-foreground hover:bg-primary/80 border-transparent shadow-sm",
 				secondary:
 					"bg-secondary text-secondary-foreground hover:bg-secondary/80 border-transparent",
 				destructive:
-					"bg-destructive text-destructive-foreground hover:bg-destructive/80 border-transparent shadow",
+					"bg-destructive text-destructive-foreground hover:bg-destructive/80 border-transparent shadow-sm",
 				outline: "text-foreground",
 				ghost:
 				"text-muted-foreground hover:bg-secondary/80 border-transparent hover:text-accent-foreground",
@@ -26,7 +26,7 @@
 <script lang="ts">
 	import type { WithElementRef } from "bits-ui";
 	import type { HTMLAnchorAttributes } from "svelte/elements";
-	import { cn } from "$lib/utils.js";
+	import { cn } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),
