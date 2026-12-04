@@ -21,6 +21,7 @@
     import { globalAudio } from "#lib/shared/audio.svelte.ts"
     import type { AssetSortType } from "#lib/splice/types.ts"
     import { loading } from "#lib/shared/loading.svelte.ts"
+    import { SpliceError } from "#lib/splice/api.ts"
     import {
         dataStore,
         storeCallbacks,
@@ -370,6 +371,7 @@
                         <Ghost size="48" />
                         <p class="font-bold text-xl">Something went wrong :/</p>
                         <p class="text-sm">Couldn't load any samples</p>
+{@render fetchErrorDetail()}
                         <Button onclick={fetchAssets}>Retry</Button>
                     {:else if loading.beforeFirstLoad}
                         <Smile size="48" />
@@ -389,6 +391,7 @@
                     <Ghost size="48" />
                     <p class="font-bold text-xl">Something went wrong :/</p>
                     <p class="text-sm">Couldn't load any more samples</p>
+{@render fetchErrorDetail()}
                     <Button onclick={fetchAssets}>Retry</Button>
                 </div>
             {/if}
@@ -396,3 +399,16 @@
     </ScrollArea>
     <AudioPlayer onprev={gotoPrev} onnext={gotoNext} />
 </main>
+
+{#snippet fetchErrorDetail()}
+    {#if loading.fetchError instanceof SpliceError && loading.fetchError.kind == "blocked"}
+        <p class="text-sm max-w-md text-center">
+            Splice's Cloudflare protection blocked the request. Check for a
+            newer Splicerr version.
+        </p>
+    {:else if loading.fetchError}
+        <p class="text-xs max-w-md text-center break-words">
+            {loading.fetchError.message}
+        </p>
+    {/if}
+{/snippet}

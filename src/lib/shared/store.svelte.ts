@@ -137,7 +137,7 @@ export const fetchAssets = () => {
             }
         })
         .catch((error: Error) => {
-            console.error("⚠️ Failed to fetch assets", error)
+            console.error(`⚠️ Failed to fetch assets: ${error.message}`, error)
             loading.fetchError = error
             loading.assets = false
         })

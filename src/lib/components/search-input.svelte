@@ -112,7 +112,9 @@
                         inputRef.selectionStart = inputRef.selectionEnd =
                             value.length
                     }
-                )
+                ).catch((error) => {
+                    console.warn("⚠️ Failed to fetch suggestions", error)
+                })
             }}
             class="select-all placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 outline-hidden disabled:cursor-not-allowed disabled:opacity-50 text-sm"
         />

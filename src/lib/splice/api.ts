@@ -73,30 +73,47 @@ export const SoundsSearchAutocomplete = {
 
 // ---------------------------------------------------------------
 
-const GRAPHQL_URL = "https://surfaces-graphql.splice.com/graphql"
+import { invoke } from "@tauri-apps/api/core"
 
-import { fetch } from "@tauri-apps/plugin-http"
+export type SpliceErrorKind = "blocked" | "http" | "network" | "graphql"
+
+export class SpliceError extends Error {
+    constructor(
+        public kind: SpliceErrorKind,
+        message: string
+    ) {
+        super(message)
+        this.name = "SpliceError"
+    }
+}
 
 export async function querySplice(
     template: QueryTemplate,
     variables: typeof template.variables = {}
 ) {
-    const body = { ...template }
-    Object.assign(body.variables, variables)
-    const startTime = Date.now()
-    console.log("💌 Requesting", body)
-    let response = await fetch(GRAPHQL_URL, {
-        method: "POST",
-        body: JSON.stringify(body),
-        headers: {
-            "Content-Type": "application/json",
-        },
-    })
-    if (!response.ok) {
-        console.error(await response.text())
-        return null
+    // Cloudflare challenges requests that carry a top-level operationName
+    const body = {
+        query: template.query,
+        variables: { ...template.variables, ...variables },
     }
-    const json = await response.json()
+    const startTime = Date.now()
+    console.log("💌 Requesting", template.operationName, body)
+    let text: string
+    try {
+        text = await invoke<string>("splice_graphql", {
+            body: JSON.stringify(body),
+        })
+    } catch (e) {
+        const err = e as { kind?: SpliceErrorKind; message?: string }
+        throw new SpliceError(err.kind ?? "network", err.message ?? String(e))
+    }
+    const json = JSON.parse(text)
+    if (!json.data && json.errors) {
+        throw new SpliceError(
+            "graphql",
+            json.errors.map((e: { message: string }) => e.message).join("; ")
+        )
+    }
     console.log("📬 Received", json, "after", Date.now() - startTime, "ms")
     return json
 }
