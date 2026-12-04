@@ -1,0 +1,15 @@
+name: 💡 Feature request
+description: Suggest an idea for Splicerr
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Splicerr to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: The problem or workflow behind the idea.

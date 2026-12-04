@@ -104,6 +104,10 @@
     * {
         @apply border-border select-none;
     }
+    input:not([type="range"]),
+    textarea {
+        @apply select-text;
+    }
     body {
         @apply bg-background text-foreground overflow-hidden h-screen;
     }
