@@ -58,7 +58,10 @@ export async function saveSample(sampleAsset: SampleAsset) {
 
     const buffer = await blob.arrayBuffer()
 
-    const samples = await new AudioContext().decodeAudioData(buffer)
+    const audioContext = new AudioContext()
+    const samples = await audioContext
+        .decodeAudioData(buffer)
+        .finally(() => audioContext.close())
     const channels: Float32Array[] = []
 
     for (let i = 0; i < samples.numberOfChannels; i++) {
